@@ -1,42 +1,39 @@
-import { ChapterTag, Reveal } from '../components/ui'
+import { Reveal, SectionHead, Words } from '../components/ui'
 import { work } from '../data/content'
 
 export function Work() {
   return (
-    <section id="work" data-chapter="work" className="chapter pt-24 lg:pt-28 pb-28 lg:pb-36">
-      <ChapterTag n="02" label="Work" />
-      <Reveal>
-        <h2 className="m-0 mt-6 title text-[clamp(3.25rem,10.5vw,10.5rem)] leading-[0.88]">Experience</h2>
-      </Reveal>
+    <section id="work" data-chapter="work" className="wrap pt-24 lg:pt-32 pb-28 lg:pb-40">
+      <SectionHead label="Experience" n="02" />
+      <h2 className="display m-0 mt-10 lg:mt-14 text-[clamp(3.25rem,11vw,11.5rem)]">
+        <Words text="Experience" />
+      </h2>
 
-      <div className="mt-16 lg:mt-24 space-y-20 lg:space-y-28">
-        {work.map((job) => (
-          <article key={job.id} className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <div className="lg:col-span-5">
-              <Reveal>
-                <div className="flex items-center gap-2.5 label">
-                  <span className="sq" />
-                  {job.when}
+      <div className="mt-14 lg:mt-24">
+        {work.map((job, i) => (
+          <Reveal key={job.id}>
+            <article className="grid12 gap-y-6 hair-t py-8 lg:py-12">
+              <div className="col-span-6 lg:col-span-2 num opacity-60 pt-1">0{i + 1}</div>
+              <div className="col-span-6 lg:col-span-2 text-right lg:text-left text-[0.875rem] opacity-80 pt-0.5">{job.when}</div>
+              <div className="col-span-12 lg:col-span-3">
+                <h3 className="title m-0 text-[clamp(1.75rem,2.6vw,2.5rem)]">{job.org}</h3>
+                <div className="mt-2.5 text-[0.875rem] opacity-60 max-w-[30ch]">{job.kicker}</div>
+              </div>
+              <div className="col-span-12 lg:col-span-5">
+                <div className="font-[600] text-[1.0625rem]" style={{ color: 'var(--accent)' }}>
+                  {job.role}
                 </div>
-                <h3 className="m-0 mt-5 title text-[clamp(2.25rem,4.2vw,4rem)]">{job.org}</h3>
-                <div className="mono mt-3">
-                  {job.role} <span className="opacity-60">· {job.kicker}</span>
-                </div>
-              </Reveal>
-            </div>
-            <div className="lg:col-span-7">
-              <Reveal>
-                <ul className="list-none m-0 p-0">
+                <ul className="list-none m-0 mt-4 p-0 space-y-3 opacity-85 leading-[1.55]">
                   {job.points.map((p) => (
-                    <li key={p} className="hair-t py-3.5 flex gap-3 leading-snug">
-                      <span className="sq mt-[7px]" aria-hidden />
+                    <li key={p} className="flex gap-3">
+                      <span className="mt-[0.7em] w-3 h-px bg-current opacity-50 shrink-0" aria-hidden />
                       <span>{p}</span>
                     </li>
                   ))}
                 </ul>
-              </Reveal>
-            </div>
-          </article>
+              </div>
+            </article>
+          </Reveal>
         ))}
       </div>
     </section>

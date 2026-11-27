@@ -20,8 +20,8 @@ type Node = {
 }
 type Edge = { a: Node; b: Node }
 
-const INK = '35,18,10'
-const HOT = '200,53,11'
+const INK = '12,12,12'
+const HOT = '35,55,255'
 
 export function SkillGraph() {
   const wrap = useRef<HTMLDivElement>(null)
@@ -286,10 +286,10 @@ export function SkillGraph() {
 
   return (
     <div>
-      <div ref={wrap} className="relative h-[66svh] min-h-[420px] lg:h-[74vh] panel overflow-hidden">
+      <div ref={wrap} className="relative h-[66svh] min-h-[420px] lg:h-[74vh] panel overflow-hidden bg-white/40">
         <canvas ref={canvas} className="absolute inset-0 w-full h-full touch-pan-y" role="img" aria-label="A graph connecting Brownson's skills to the projects that used them. The same information is listed below." />
       </div>
-      <div className="panel p-4 lg:p-5 mt-3 min-h-[116px]" aria-live="polite">
+      <div className="panel p-5 lg:p-6 mt-3 min-h-[116px]" aria-live="polite">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div className="title text-2xl lg:text-3xl">{hub?.label ?? build}</div>
           {hasCase && (
@@ -298,7 +298,7 @@ export function SkillGraph() {
             </button>
           )}
         </div>
-        <div className="mono opacity-70 mt-2 mb-2">{hub ? 'Where I used it' : 'What it took'}</div>
+        <div className="meta opacity-55 mt-3 mb-3">{hub ? 'Where I used it' : 'What it took'}</div>
         <div className="flex flex-wrap gap-1.5">
           {related.map((r) => (
             <button key={r.id} onClick={() => setSelected(r.id)} className="chip bg-transparent text-inherit min-h-8 hover:bg-black/10 transition-colors">

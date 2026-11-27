@@ -22,14 +22,14 @@ export const me = {
 }
 
 export const chapters = [
-  { id: 'door', n: '00', label: 'Home', bg: '#f2eee6', fg: '#140a02', accent: '#c8350b' },
-  { id: 'hello', n: '01', label: 'Hello', bg: '#170c06', fg: '#f2eee6', accent: '#ff7a45' },
-  { id: 'work', n: '02', label: 'Work', bg: '#f2eee6', fg: '#23120a', accent: '#c8350b' },
-  { id: 'builds', n: '03', label: 'Builds', bg: '#140a02', fg: '#f2eee6', accent: '#ff7a45' },
-  { id: 'stack', n: '04', label: 'Stack', bg: '#f2eee6', fg: '#23120a', accent: '#c8350b' },
-  { id: 'lab', n: '05', label: 'Lab', bg: '#050505', fg: '#ece7dc', accent: '#ff7a45' },
-  { id: 'play', n: '06', label: 'Play', bg: '#f2eee6', fg: '#23120a', accent: '#c8350b' },
-  { id: 'talk', n: '07', label: 'Talk', bg: '#170c06', fg: '#f2eee6', accent: '#ff7a45' },
+  { id: 'door', n: '00', label: 'Home', bg: '#f1f0ec', fg: '#0c0c0c', accent: '#2337ff' },
+  { id: 'hello', n: '01', label: 'About', bg: '#f1f0ec', fg: '#0c0c0c', accent: '#2337ff' },
+  { id: 'work', n: '02', label: 'Experience', bg: '#0c0c0c', fg: '#f1f0ec', accent: '#8c98ff' },
+  { id: 'builds', n: '03', label: 'Work', bg: '#f1f0ec', fg: '#0c0c0c', accent: '#2337ff' },
+  { id: 'stack', n: '04', label: 'Stack', bg: '#f1f0ec', fg: '#0c0c0c', accent: '#2337ff' },
+  { id: 'lab', n: '05', label: 'Lab', bg: '#060606', fg: '#ecebe6', accent: '#8c98ff' },
+  { id: 'play', n: '06', label: 'Play', bg: '#2337ff', fg: '#f1f0ec', accent: '#f1f0ec' },
+  { id: 'talk', n: '07', label: 'Contact', bg: '#0c0c0c', fg: '#f1f0ec', accent: '#8c98ff' },
 ] as const
 
 export type ChapterId = (typeof chapters)[number]['id']

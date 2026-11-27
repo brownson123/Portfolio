@@ -1,38 +1,38 @@
 import { SkillGraph } from '../components/SkillGraph'
-import { ChapterTag, Reveal } from '../components/ui'
+import { Reveal, SectionHead, Words } from '../components/ui'
 import { graph } from '../data/content'
 
 export function Stack() {
   return (
-    <section id="stack" data-chapter="stack" className="chapter pt-24 lg:pt-36 pb-24 lg:pb-36">
-      <ChapterTag n="04" label="Stack" />
-      <div className="grid lg:grid-cols-12 gap-6 mt-6 mb-8 lg:mb-12 items-end">
-        <Reveal className="lg:col-span-8">
-          <h2 className="title text-[clamp(3rem,7.6vw,7.75rem)] leading-[0.92] m-0">Everything I&rsquo;ve built, connected.</h2>
-        </Reveal>
-        <p className="lg:col-span-4 m-0 text-lg leading-snug opacity-85 max-w-[26rem]">
-          Tap anything to see where I used it.
-        </p>
+    <section id="stack" data-chapter="stack" className="wrap pt-24 lg:pt-32 pb-24 lg:pb-36">
+      <SectionHead label="Stack" n="04" />
+      <div className="grid12 gap-y-6 mt-10 lg:mt-14 mb-10 lg:mb-14 items-end">
+        <h2 className="col-span-12 lg:col-span-9 display m-0 text-[clamp(3rem,7.8vw,8.25rem)] max-w-[14ch]">
+          <Words text="Everything I’ve built, *connected.*" />
+        </h2>
+        <p className="col-span-12 lg:col-span-3 m-0 text-[1.0625rem] leading-snug opacity-70">Tap anything to see where I used it. Drag the dots around if you like.</p>
       </div>
       <SkillGraph />
-      <div className="grid md:grid-cols-2 gap-3 mt-3">
+      <div className="grid md:grid-cols-2 gap-[var(--gutter)] mt-10">
         <Reveal>
-          <div className="panel p-4 lg:p-5 h-full">
-            <div className="label mb-3">Also comfortable with</div>
+          <div className="hair-t pt-4">
+            <div className="meta opacity-60 mb-4">Also comfortable with</div>
             <div className="flex flex-wrap gap-1.5">
               {graph.also.map((s) => (
-                <span key={s} className="chip">{s}</span>
+                <span key={s} className="chip">
+                  {s}
+                </span>
               ))}
             </div>
           </div>
         </Reveal>
-        <Reveal>
-          <div className="panel p-4 lg:p-5 h-full">
-            <div className="label mb-3">Certificates · MongoDB · March 2026</div>
-            <ul className="list-none m-0 p-0 mono space-y-1.5">
+        <Reveal delay={0.08}>
+          <div className="hair-t pt-4">
+            <div className="meta opacity-60 mb-4">Certificates · MongoDB · March 2026</div>
+            <ul className="list-none m-0 p-0 space-y-2">
               {graph.receipts.map((r) => (
-                <li key={r} className="flex gap-2.5 items-center">
-                  <span className="sq" aria-hidden />
+                <li key={r} className="flex gap-3 items-center">
+                  <span className="w-3 h-px bg-current opacity-60" aria-hidden />
                   {r}
                 </li>
               ))}

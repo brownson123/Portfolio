@@ -9,7 +9,6 @@ export const reducedMotion = () =>
   typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 export const finePointer = () =>
   typeof matchMedia !== 'undefined' && matchMedia('(hover: hover) and (pointer: fine)').matches
-export const isDesktopWidth = () => typeof matchMedia !== 'undefined' && matchMedia('(min-width: 64rem)').matches
 
 export function haptic(ms: number | number[] = 8) {
   try {

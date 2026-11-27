@@ -1,6 +1,6 @@
 import { AnimatePresence } from 'motion/react'
 import { lazy, Suspense, useEffect } from 'react'
-import { Dock, Header, Rail } from './components/Chrome'
+import { Header, Nav } from './components/Chrome'
 import { chapters, type ChapterId } from './data/content'
 import { initScroll } from './lib/scroll'
 import { applyTheme, setChapter, setOverlay, useOverlay } from './lib/state'
@@ -71,7 +71,7 @@ export default function App() {
   useEffect(() => {
     console.log(
       '%cHey. Looking at the code? Say hi: omotoyebrownson@yahoo.com',
-      'background:#140a02;color:#f2eee6;padding:6px 10px;font-family:monospace',
+      'background:#2337ff;color:#f1f0ec;padding:6px 10px;font-family:monospace',
     )
   }, [])
 
@@ -81,8 +81,7 @@ export default function App() {
         Skip to content
       </a>
       <Header />
-      <Rail />
-      <Dock />
+      <Nav />
       <main>
         <Hero />
         <Hello />

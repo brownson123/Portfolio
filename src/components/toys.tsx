@@ -16,10 +16,10 @@ const ROLES = [
 
 export function BrowserFrame({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-lg overflow-hidden ${className}`} style={{ background: '#fff', boxShadow: '0 30px 70px -30px rgba(10,5,60,.55), 0 0 0 1px rgba(10,5,60,.12)' }}>
-      <div className="h-7 flex items-center gap-1.5 px-3" style={{ background: '#eceaf6' }}>
+    <div className={`rounded-[8px] overflow-hidden ${className}`} style={{ background: '#fff', boxShadow: '0 40px 80px -40px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.08)' }}>
+      <div className="h-7 flex items-center gap-1.5 px-3" style={{ background: '#efefed' }}>
         {[0, 1, 2].map((i) => (
-          <span key={i} className="w-2 h-2 rounded-full bg-[#d8d4e8]" />
+          <span key={i} className="w-2 h-2 rounded-full bg-[#d6d6d2]" />
         ))}
       </div>
       {children}
@@ -33,15 +33,15 @@ function ScreenTabs({ label, tabs, folder, aspect }: { label: string; tabs: { id
   return (
     <div>
       <div className="flex flex-wrap items-center gap-1.5 mb-3" role="tablist" aria-label={label}>
-        <span className="label mr-1 opacity-70">{label}</span>
+        <span className="meta mr-1 opacity-60">{label}</span>
         {tabs.map((t, i) => (
           <button
             key={t.id}
             role="tab"
             aria-selected={active === i}
             onClick={() => setActive(i)}
-            className="min-h-9 px-3 border font-mono text-xs rounded-[3px] transition-colors"
-            style={{ borderColor: 'currentColor', background: active === i ? 'var(--fg)' : 'transparent', color: active === i ? 'var(--bg)' : 'inherit' }}
+            className="min-h-9 px-3.5 border text-[0.8125rem] font-[540] rounded-full transition-colors"
+            style={{ borderColor: 'color-mix(in srgb, currentColor 35%, transparent)', background: active === i ? 'var(--fg)' : 'transparent', color: active === i ? 'var(--bg)' : 'inherit' }}
           >
             {t.id}
           </button>
@@ -88,7 +88,7 @@ export function ThemeToy() {
   return (
     <div className="relative pb-6 sm:pb-10 pr-[14%] sm:pr-[12%]">
       <BrowserFrame>
-        <div ref={box} className="relative aspect-[1.08] sm:aspect-[1.25] overflow-hidden" style={{ background: '#141824' }}>
+        <div ref={box} className="relative aspect-[1.08] sm:aspect-[1.25] lg:aspect-[1.62] overflow-hidden" style={{ background: '#141824' }}>
           <img src={asset('projects/budget/budgetbuddy1.webp')} alt="Budget Buddy dashboard in dark mode" loading="lazy" className="absolute inset-0 w-full object-cover object-top" />
           <motion.div
             className="absolute inset-0"
@@ -103,7 +103,7 @@ export function ThemeToy() {
             ref={btn}
             onClick={toggle}
             aria-pressed={light}
-            className="absolute right-3 top-[7%] min-h-10 px-3 rounded-full border-0 font-mono text-xs flex items-center gap-2"
+            className="absolute right-3 top-[7%] min-h-10 px-3.5 rounded-full border-0 text-[0.8125rem] font-[560] flex items-center gap-2"
             style={{ background: '#27c25c', color: '#04180b', boxShadow: '0 6px 18px rgba(0,0,0,.35)' }}
           >
             {light ? '☾ Dark mode' : '☀ Light mode'}

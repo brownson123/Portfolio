@@ -48,8 +48,8 @@ export function applyTheme(bg: string, fg: string, accent: string) {
 }
 
 // ------------------------------------------------------------ overlays
-type Overlay = { sheet: string | null; game: boolean; menu: boolean }
-let overlay: Overlay = { sheet: null, game: false, menu: false }
+type Overlay = { sheet: string | null; game: boolean }
+let overlay: Overlay = { sheet: null, game: false }
 const overlayListeners = new Set<() => void>()
 export const useOverlay = () =>
   useSyncExternalStore(
