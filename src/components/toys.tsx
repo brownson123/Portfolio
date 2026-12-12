@@ -27,26 +27,32 @@ export function BrowserFrame({ children, className = '' }: { children: React.Rea
   )
 }
 
+function Tabs({ label, tabs, active, onPick }: { label: string; tabs: { id: string }[]; active: number; onPick: (i: number) => void }) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5 mb-3" role="tablist" aria-label={label}>
+      <span className="meta mr-1 opacity-60">{label}</span>
+      {tabs.map((t, i) => (
+        <button
+          key={t.id}
+          role="tab"
+          aria-selected={active === i}
+          onClick={() => onPick(i)}
+          className="min-h-9 px-3.5 border text-[0.8125rem] font-[540] rounded-full transition-colors"
+          style={{ borderColor: 'color-mix(in srgb, currentColor 35%, transparent)', background: active === i ? 'var(--fg)' : 'transparent', color: active === i ? 'var(--bg)' : 'inherit' }}
+        >
+          {t.id}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 /** A browser frame with tabs along the top. It only changes when you pick a tab. */
 function ScreenTabs({ label, tabs, folder, aspect }: { label: string; tabs: { id: string; shot: string }[]; folder: string; aspect: string }) {
   const [active, setActive] = useState(0)
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-1.5 mb-3" role="tablist" aria-label={label}>
-        <span className="meta mr-1 opacity-60">{label}</span>
-        {tabs.map((t, i) => (
-          <button
-            key={t.id}
-            role="tab"
-            aria-selected={active === i}
-            onClick={() => setActive(i)}
-            className="min-h-9 px-3.5 border text-[0.8125rem] font-[540] rounded-full transition-colors"
-            style={{ borderColor: 'color-mix(in srgb, currentColor 35%, transparent)', background: active === i ? 'var(--fg)' : 'transparent', color: active === i ? 'var(--bg)' : 'inherit' }}
-          >
-            {t.id}
-          </button>
-        ))}
-      </div>
+      <Tabs label={label} tabs={tabs} active={active} onPick={setActive} />
       <BrowserFrame>
         <div className={`relative overflow-hidden bg-[#f3f4f6] ${aspect}`}>
           {/* Every screen stays mounted, so switching tabs is instant. */}
@@ -120,13 +126,34 @@ export function ThemeToy() {
   )
 }
 
-// ------------------------------------------------------------ Flutter travel app
-const TRAVEL = [
-  { id: 'Browse', shot: 'home' },
-  { id: 'Details', shot: 'details' },
-  { id: 'Customize', shot: 'booking' },
+// ------------------------------------------------------------ Elsewhere: flip through the phone
+const ELSEWHERE = [
+  { id: 'Discover', shot: 'phone-discover' },
+  { id: 'Trip', shot: 'phone-trip' },
+  { id: 'Planner', shot: 'phone-plan' },
+  { id: 'Booking', shot: 'phone-review' },
+  { id: 'Trip pass', shot: 'phone-pass' },
 ]
 
 export function TravelToy() {
-  return <ScreenTabs label="Screens" tabs={TRAVEL} folder="travel" aspect="aspect-[1.78]" />
+  const [active, setActive] = useState(0)
+  return (
+    <div>
+      <Tabs label="Screens" tabs={ELSEWHERE} active={active} onPick={setActive} />
+      <div className="mx-auto w-[min(100%,300px)] rounded-[38px] p-[7px]" style={{ background: '#07080b', boxShadow: '0 40px 80px -36px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08)' }}>
+        <div className="relative aspect-[452/981] overflow-hidden rounded-[32px] bg-[#0c0d11]">
+          {ELSEWHERE.map((t, i) => (
+            <img
+              key={t.id}
+              src={asset(`projects/travel/${t.shot}.webp`)}
+              alt={`Elsewhere ${t.id.toLowerCase()} screen`}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-200"
+              style={{ opacity: active === i ? 1 : 0 }}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
 }
